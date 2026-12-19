@@ -7,6 +7,32 @@ import {
 import MetabolicTierBadge from './MetabolicTierBadge';
 
 export default function BioenergeticsCalculator() {
+  // Preset 000000: Ishai's Actual Dec 19, 2026 Run (Post-10K Zone 2 Efficiency Surge — 5.45 km)
+  const ishaiDec19Preset = {
+    name: "Ishai's Dec 19 Real Run (Zone 2 Efficiency)",
+    description: "Actual Apple Watch recorded 5.45 km Zone 2 run from December 19, 2026",
+    weight: 82.9,
+    restingHr: 52,
+    vo2max: 34.1,
+    maxHr: 175,
+    workoutHr: 108,
+    duration: 65.8,
+    distance: 5.45
+  };
+
+  // Preset 00000: Ishai's Actual Dec 15, 2026 Run (Post-10K Zone 2 Aerobic Maintenance — 5.47 km)
+  const ishaiDec15Preset = {
+    name: "Ishai's Dec 15 Real Run (Zone 2 Maintenance)",
+    description: "Actual Apple Watch recorded 5.47 km Zone 2 run from December 15, 2026",
+    weight: 82.9,
+    restingHr: 52,
+    vo2max: 34.1,
+    maxHr: 175,
+    workoutHr: 109,
+    duration: 68.8,
+    distance: 5.47
+  };
+
   // Preset 0000: Ishai's Actual Nov 01, 2026 Run (🏆 Official 10K Champion Run — 10.20 km!)
   const ishaiNov01Preset = {
     name: "Ishai's Nov 1 10K Champion Run 🏆 (10.20 km)",
@@ -222,17 +248,19 @@ export default function BioenergeticsCalculator() {
   };
 
   // Input states
-  const [weight, setWeight] = useState(ishaiNov01Preset.weight);
-  const [restingHr, setRestingHr] = useState(ishaiNov01Preset.restingHr);
-  const [vo2max, setVo2max] = useState(ishaiNov01Preset.vo2max);
-  const [maxHr, setMaxHr] = useState(ishaiNov01Preset.maxHr);
-  const [workoutHr, setWorkoutHr] = useState(ishaiNov01Preset.workoutHr);
-  const [duration, setDuration] = useState(ishaiNov01Preset.duration);
-  const [activePreset, setActivePreset] = useState('ishai_nov01');
+  const [weight, setWeight] = useState(ishaiDec19Preset.weight);
+  const [restingHr, setRestingHr] = useState(ishaiDec19Preset.restingHr);
+  const [vo2max, setVo2max] = useState(ishaiDec19Preset.vo2max);
+  const [maxHr, setMaxHr] = useState(ishaiDec19Preset.maxHr);
+  const [workoutHr, setWorkoutHr] = useState(ishaiDec19Preset.workoutHr);
+  const [duration, setDuration] = useState(ishaiDec19Preset.duration);
+  const [activePreset, setActivePreset] = useState('ishai_dec19');
 
   const applyPreset = (presetKey) => {
     setActivePreset(presetKey);
-    let p = ishaiNov01Preset;
+    let p = ishaiDec19Preset;
+    if (presetKey === 'ishai_dec19') p = ishaiDec19Preset;
+    if (presetKey === 'ishai_dec15') p = ishaiDec15Preset;
     if (presetKey === 'ishai_nov01') p = ishaiNov01Preset;
     if (presetKey === 'ishai_oct29') p = ishaiOct29Preset;
     if (presetKey === 'ishai_oct26') p = ishaiOct26Preset;
@@ -345,6 +373,46 @@ export default function BioenergeticsCalculator() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           
+          <button
+            onClick={() => applyPreset('ishai_dec19')}
+            className={`p-3.5 rounded-xl text-left border transition flex flex-col justify-between ${
+              activePreset === 'ishai_dec19'
+                ? 'bg-emerald-700/80 border-emerald-400 text-white shadow-sm ring-2 ring-emerald-400/40'
+                : 'bg-white/10 border-white/15 text-stone-200 hover:bg-white/15'
+            }`}
+          >
+            <div>
+              <div className="font-extrabold text-xs flex items-center gap-1.5">
+                <span>🔥 Dec 19 Run (5.45 km)</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-900/90 text-[10px] text-emerald-200 font-mono">Latest AutoSync ✓</span>
+              </div>
+              <p className="text-[11px] text-stone-300 mt-1">1:05:51 • 108 BPM avg • 309 kcal</p>
+            </div>
+            <div className="text-[10px] font-mono text-emerald-300 pt-2 border-t border-white/10 mt-2">
+              82.9 kg • 52 RHR • 34.1 VO₂max
+            </div>
+          </button>
+
+          <button
+            onClick={() => applyPreset('ishai_dec15')}
+            className={`p-3.5 rounded-xl text-left border transition flex flex-col justify-between ${
+              activePreset === 'ishai_dec15'
+                ? 'bg-emerald-700/80 border-emerald-400 text-white shadow-sm ring-2 ring-emerald-400/40'
+                : 'bg-white/10 border-white/15 text-stone-200 hover:bg-white/15'
+            }`}
+          >
+            <div>
+              <div className="font-extrabold text-xs flex items-center gap-1.5">
+                <span>Dec 15 Run (5.47 km)</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-900/90 text-[10px] text-emerald-200 font-mono">Zone 2 Base ✓</span>
+              </div>
+              <p className="text-[11px] text-stone-300 mt-1">1:08:48 • 109 BPM avg • 318 kcal</p>
+            </div>
+            <div className="text-[10px] font-mono text-emerald-300 pt-2 border-t border-white/10 mt-2">
+              82.9 kg • 52 RHR • 34.1 VO₂max
+            </div>
+          </button>
+
           <button
             onClick={() => applyPreset('ishai_nov01')}
             className={`p-3.5 rounded-xl text-left border transition flex flex-col justify-between ${

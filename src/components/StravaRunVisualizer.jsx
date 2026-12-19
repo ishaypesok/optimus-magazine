@@ -6,6 +6,71 @@ import {
 } from 'lucide-react';
 
 const SYNCED_TODAY_RUN = {
+  id: 'run-dec-19-2026-synced',
+  title: "🔥 Latest Outdoor Run (5.45 km • Auto Export AutoSync • Post-10K Zone 2 Efficiency Surge)",
+  date: 'Dec 19, 2026 • 12:36',
+  device: 'Apple Watch Ultra',
+  sourceApp: 'Health Auto Export AutoSync',
+  durationMinutes: 65.8,
+  distanceKm: 5.45,
+  avgPace: '12:05 min/km',
+  avgHeartRate: 108,
+  maxHeartRate: 127,
+  calories: 309,
+  vo2max: 34.1,
+  powerWatts: 110,
+  elevationGain: 0,
+  weatherTemp: '18.5°C',
+  weatherHumidity: '56%',
+  wingateZone2Target: '105 - 121 BPM',
+  zone2TimePercent: 93,
+  fatBurnGrams: 31.4,
+  carbBurnGrams: 16.5,
+  mitochondrialEfficiencyScore: 98,
+  lthrMargin: '-28 BPM below LTHR (136 BPM)',
+  coordinates: [
+    { x: 40, y: 190, hr: 91, zone: 'Zone 1' },
+    { x: 150, y: 115, hr: 114, zone: 'Zone 2' },
+    { x: 270, y: 138, hr: 107, zone: 'Zone 2' },
+    { x: 390, y: 125, hr: 110, zone: 'Zone 2' },
+    { x: 500, y: 102, hr: 117, zone: 'Zone 2' },
+    { x: 570, y: 125, hr: 111, zone: 'Zone 2' }
+  ]
+};
+
+const RUN_DEC_15_2026 = {
+  id: 'run-dec-15-2026-synced',
+  title: "Outdoor Run (5.47 km • Auto Export AutoSync • Post-10K Zone 2 Maintenance)",
+  date: 'Dec 15, 2026 • 12:12',
+  device: 'Apple Watch Ultra',
+  sourceApp: 'Health Auto Export AutoSync',
+  durationMinutes: 68.8,
+  distanceKm: 5.47,
+  avgPace: '12:34 min/km',
+  avgHeartRate: 109,
+  maxHeartRate: 128,
+  calories: 318,
+  vo2max: 34.1,
+  powerWatts: 109,
+  elevationGain: 0,
+  weatherTemp: '19.0°C',
+  weatherHumidity: '58%',
+  wingateZone2Target: '105 - 121 BPM',
+  zone2TimePercent: 92,
+  fatBurnGrams: 32.0,
+  carbBurnGrams: 17.4,
+  mitochondrialEfficiencyScore: 98,
+  lthrMargin: '-27 BPM below LTHR (136 BPM)',
+  coordinates: [
+    { x: 40, y: 185, hr: 94, zone: 'Zone 1' },
+    { x: 150, y: 120, hr: 113, zone: 'Zone 2' },
+    { x: 280, y: 115, hr: 113, zone: 'Zone 2' },
+    { x: 420, y: 110, hr: 114, zone: 'Zone 2' },
+    { x: 570, y: 165, hr: 104, zone: 'Zone 1' }
+  ]
+};
+
+const RUN_NOV_01_2026 = {
   id: 'run-nov-01-2026-synced',
   title: "🏆 10K CHAMPION RUN! (10.20 km • Auto Export AutoSync • Official 10K Milestone Achieved)",
   date: 'Nov 01, 2026 • 18:39',
@@ -839,6 +904,8 @@ const RUN_JUL_25_2026 = {
 
 const INITIAL_RUNS = [
   SYNCED_TODAY_RUN,
+  RUN_DEC_15_2026,
+  RUN_NOV_01_2026,
   RUN_OCT_29_2026,
   RUN_OCT_26_2026,
   RUN_OCT_22_2026,
@@ -866,11 +933,13 @@ const INITIAL_RUNS = [
   RUN_JUL_25_2026
 ];
 
-const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v8';
+const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v10';
 
 export default function StravaRunVisualizer() {
   const [runsList, setRunsList] = useState(() => {
     try {
+      localStorage.removeItem('optimus_ishai_strava_runs_v9');
+      localStorage.removeItem('optimus_ishai_strava_runs_v8');
       localStorage.removeItem('optimus_ishai_strava_runs_v7');
       localStorage.removeItem('optimus_ishai_strava_runs_v6');
       localStorage.removeItem('optimus_ishai_strava_runs_v5');
@@ -970,7 +1039,7 @@ export default function StravaRunVisualizer() {
       // Make sure today run is loaded at top
       setRunsList(INITIAL_RUNS);
       setSelectedRunId(SYNCED_TODAY_RUN.id);
-      alert(`🏆 Today's ${SYNCED_TODAY_RUN.distanceKm} km 10K Champion Run (Nov 1) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
+      alert(`🔥 Latest ${SYNCED_TODAY_RUN.distanceKm} km Zone 2 Run (Dec 19) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
     }, 800);
   };
 

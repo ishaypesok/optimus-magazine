@@ -19,6 +19,44 @@ export const calcMitoAdaptationProxy = (paceVal, avgHr, hrDriftPercent, zone2Per
 
 const INITIAL_RUNS_DATA = [
   {
+    id: 'run-dec-19-2026',
+    date: 'Dec 19, 2026',
+    title: "🔥 Latest Outdoor Run (5.45 km • Apple Watch AutoSync • Post-10K Zone 2 Efficiency Surge)",
+    distanceKm: 5.45,
+    durationMin: 65.8,
+    paceStr: '12:05 min/km',
+    paceVal: 12.08,
+    avgHr: 108,
+    maxHr: 127,
+    powerWatts: 110,
+    zone2Percent: 93,
+    fatBurnGrams: 31.4,
+    carbBurnGrams: 16.5,
+    mitoScore: 98,
+    hrDriftPercent: 3.7,
+    lthrMargin: '-28 BPM',
+    note: 'Aerobic Efficiency Surge: 5.45 km in 1:05:51 (3 min faster than Dec 15 at 12:05/km) • 107.8 BPM Avg HR (lower HR despite +30s/km faster pace!) • 127 BPM Max • 309.0 kcal • 110W Avg Power • 8,859 steps (134.6 SPM) • 344ms GCT • 8.75cm Vert Osc • Cardio Recovery jumped to 10 bpm!'
+  },
+  {
+    id: 'run-dec-15-2026',
+    date: 'Dec 15, 2026',
+    title: "Outdoor Run (5.47 km • Apple Watch AutoSync • Post-10K Zone 2 Maintenance)",
+    distanceKm: 5.47,
+    durationMin: 68.8,
+    paceStr: '12:34 min/km',
+    paceVal: 12.57,
+    avgHr: 109,
+    maxHr: 128,
+    powerWatts: 109,
+    zone2Percent: 92,
+    fatBurnGrams: 32.0,
+    carbBurnGrams: 17.4,
+    mitoScore: 98,
+    hrDriftPercent: 2.4,
+    lthrMargin: '-27 BPM',
+    note: 'Post-10K Zone 2 Maintenance: 5.47 km in 1:08:48 • 108.7 BPM Avg HR (Deep FATmax Corridor) • 128 BPM Max • 318.4 kcal • 109W Avg Power • 8,981 steps (130.5 SPM) • 341ms GCT • 9.53cm Vert Osc • Steady KM 2–5 splits locked at 113–114 BPM!'
+  },
+  {
     id: 'run-nov-01-2026',
     date: 'Nov 01, 2026',
     title: "🏆 10K CHAMPION RUN! (10.20 km • Apple Watch AutoSync • Official 10K Milestone Achieved)",
@@ -443,11 +481,13 @@ export default function RunImprovementsTable({ prevPage, nextPage, setPage } = {
   const topScrollContainerRef = useRef(null);
   const [tableScrollWidth, setTableScrollWidth] = useState(1400);
 
-  const STORAGE_KEY = 'optimus_ishai_runs_v8';
+  const STORAGE_KEY = 'optimus_ishai_runs_v10';
 
   const [runs, setRuns] = useState(() => {
     // Purge outdated caches from earlier versions
     try {
+      localStorage.removeItem('optimus_ishai_runs_v9');
+      localStorage.removeItem('optimus_ishai_runs_v8');
       localStorage.removeItem('optimus_ishai_runs_v7');
       localStorage.removeItem('optimus_ishai_runs_v6');
       localStorage.removeItem('optimus_ishai_runs_v5');

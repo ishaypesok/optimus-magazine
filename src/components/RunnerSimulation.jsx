@@ -13,7 +13,7 @@ import {
 export default function RunnerSimulation() {
   const [isRunning, setIsRunning] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
-  const [selectedRunId, setSelectedRunId] = useState('nov01');
+  const [selectedRunId, setSelectedRunId] = useState('dec19');
   const [userVo2Max, setUserVo2Max] = useState(34.1);
   const [userWeightKg, setUserWeightKg] = useState(82.9);
   const [chartMode, setChartMode] = useState('calories'); // 'calories' | 'cumulative' | 'lactate'
@@ -21,15 +21,41 @@ export default function RunnerSimulation() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // New run input form state
-  const [newRunDate, setNewRunDate] = useState('01/11/2026');
-  const [newRunDuration, setNewRunDuration] = useState('126.5');
-  const [newRunDistance, setNewRunDistance] = useState('10.20');
-  const [newRunPace, setNewRunPace] = useState('12.40');
-  const [newRunHr, setNewRunHr] = useState('113');
-  const [newRunCalories, setNewRunCalories] = useState('601');
+  const [newRunDate, setNewRunDate] = useState('19/12/2026');
+  const [newRunDuration, setNewRunDuration] = useState('65.8');
+  const [newRunDistance, setNewRunDistance] = useState('5.45');
+  const [newRunPace, setNewRunPace] = useState('12.08');
+  const [newRunHr, setNewRunHr] = useState('108');
+  const [newRunCalories, setNewRunCalories] = useState('309');
 
   // Real runs list with verified Apple Watch Ultra telemetry
   const [runsList, setRunsList] = useState([
+    {
+      id: 'dec19',
+      dateLabel: 'Dec 19, 2026 (🔥 Latest AutoSync • 5.45 km)',
+      durationMin: 65.8,
+      distanceKm: 5.45,
+      paceMinKm: 12.08,
+      avgHr: 108,
+      watchCalories: 309,
+      fatBurnGrams: 31.4,
+      carbBurnGrams: 16.5,
+      color: '#10b981',
+      note: 'Post-10K Zone 2 Efficiency Surge: 5.45 km in 1:05:51 (12:05/km — 30 sec/km faster than Dec 15!) • 107.8 BPM Avg HR • 127 BPM Max HR • 309.0 kcal Active • 110W Avg Power • 134.6 SPM Cadence • 8.75cm Vert Osc!'
+    },
+    {
+      id: 'dec15',
+      dateLabel: 'Dec 15, 2026 (AutoSync • 5.47 km)',
+      durationMin: 68.8,
+      distanceKm: 5.47,
+      paceMinKm: 12.57,
+      avgHr: 109,
+      watchCalories: 318,
+      fatBurnGrams: 32.0,
+      carbBurnGrams: 17.4,
+      color: '#10b981',
+      note: 'Post-10K Zone 2 Maintenance: 5.47 km in 1:08:48 • 108.7 BPM Avg HR (Deep FATmax corridor) • 128 BPM Max HR • 318.4 kcal Active • 109W Avg Power • Steady KM 2–5 splits locked at 113–114 BPM!'
+    },
     {
       id: 'nov01',
       dateLabel: 'Nov 01, 2026 (🏆 10K Champion Run • 10.20 km)',

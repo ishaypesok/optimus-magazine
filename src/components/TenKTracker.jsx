@@ -97,6 +97,28 @@ export default function TenKTracker() {
     try {
       const defaultLogs = [
         {
+          id: 'log_dec_19_2026',
+          date: '2026-12-19',
+          type: 'Post-10K Zone 2 Efficiency Surge (Auto Export)',
+          dist: 5.45,
+          duration: '1:05:51',
+          pace: '12:05',
+          rpe: 3,
+          feeling: 'Aerobic Efficiency Surge • 30s/km Faster at Lower HR (108 BPM Avg) • Crisp Cadence',
+          notes: 'Auto Export Sync (Dec 19, 12:36): 5.45 km in 1:05:51 (3 min faster than Dec 15!) • 107.8 BPM Avg HR (Deep Zone 2 / FATmax) • 127 BPM Max • 309.0 kcal Active Energy • 110W Avg Power • 8,859 steps (134.6 SPM) • 8.75cm Vert Osc • Cardio Recovery jumped to 10 bpm!'
+        },
+        {
+          id: 'log_dec_15_2026',
+          date: '2026-12-15',
+          type: 'Post-10K Zone 2 Maintenance (Auto Export)',
+          dist: 5.47,
+          duration: '1:08:48',
+          pace: '12:34',
+          rpe: 3,
+          feeling: 'Deep FATmax Corridor • Effortless 109 BPM Avg • Zero Cardiac Drift',
+          notes: 'Auto Export Sync (Dec 15, 12:12): 5.47 km in 1:08:48 • 108.7 BPM Avg HR (Deep Zone 2 / FATmax) • 128 BPM Max • 318.4 kcal Active Energy • 109W Avg Power • 8,981 steps (130.5 SPM) • Steady KM 2–5 splits locked at 113–114 BPM!'
+        },
+        {
           id: 'log_nov_01_2026',
           date: '2026-11-01',
           type: '🏆 OFFICIAL 10K CHAMPION FINISH! (10.20 km)',
