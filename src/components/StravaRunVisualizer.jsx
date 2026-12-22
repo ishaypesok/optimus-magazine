@@ -6,8 +6,41 @@ import {
 } from 'lucide-react';
 
 const SYNCED_TODAY_RUN = {
+  id: 'run-dec-22-2026-synced',
+  title: "🔥 Latest Outdoor Run (5.97 km • Auto Export AutoSync • Post-10K Zone 2 Volume Step-Up)",
+  date: 'Dec 22, 2026 • 12:49',
+  device: 'Apple Watch Ultra',
+  sourceApp: 'Health Auto Export AutoSync',
+  durationMinutes: 71.8,
+  distanceKm: 5.97,
+  avgPace: '12:02 min/km',
+  avgHeartRate: 113,
+  maxHeartRate: 128,
+  calories: 371,
+  vo2max: 34.1,
+  powerWatts: 112,
+  elevationGain: 0,
+  weatherTemp: '18.0°C',
+  weatherHumidity: '55%',
+  wingateZone2Target: '110 - 124 BPM',
+  zone2TimePercent: 93,
+  fatBurnGrams: 35.2,
+  carbBurnGrams: 21.5,
+  mitochondrialEfficiencyScore: 98,
+  lthrMargin: '-23 BPM below LTHR (136 BPM)',
+  coordinates: [
+    { x: 40, y: 178, hr: 96, zone: 'Zone 1' },
+    { x: 150, y: 106, hr: 116, zone: 'Zone 2' },
+    { x: 270, y: 110, hr: 115, zone: 'Zone 2' },
+    { x: 390, y: 118, hr: 113, zone: 'Zone 2' },
+    { x: 500, y: 98, hr: 118, zone: 'Zone 2' },
+    { x: 570, y: 100, hr: 118, zone: 'Zone 2' }
+  ]
+};
+
+const RUN_DEC_19_2026 = {
   id: 'run-dec-19-2026-synced',
-  title: "🔥 Latest Outdoor Run (5.45 km • Auto Export AutoSync • Post-10K Zone 2 Efficiency Surge)",
+  title: "Outdoor Run (5.45 km • Auto Export AutoSync • Post-10K Zone 2 Efficiency Surge)",
   date: 'Dec 19, 2026 • 12:36',
   device: 'Apple Watch Ultra',
   sourceApp: 'Health Auto Export AutoSync',
@@ -22,7 +55,7 @@ const SYNCED_TODAY_RUN = {
   elevationGain: 0,
   weatherTemp: '18.5°C',
   weatherHumidity: '56%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 93,
   fatBurnGrams: 31.4,
   carbBurnGrams: 16.5,
@@ -55,7 +88,7 @@ const RUN_DEC_15_2026 = {
   elevationGain: 0,
   weatherTemp: '19.0°C',
   weatherHumidity: '58%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 92,
   fatBurnGrams: 32.0,
   carbBurnGrams: 17.4,
@@ -87,7 +120,7 @@ const RUN_NOV_01_2026 = {
   elevationGain: 169.9,
   weatherTemp: '22.6°C',
   weatherHumidity: '74%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 92,
   fatBurnGrams: 47.8,
   carbBurnGrams: 29.0,
@@ -119,7 +152,7 @@ const RUN_OCT_29_2026 = {
   elevationGain: 76.4,
   weatherTemp: '22.2°C',
   weatherHumidity: '64%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 91,
   fatBurnGrams: 34.5,
   carbBurnGrams: 22.1,
@@ -151,7 +184,7 @@ const RUN_OCT_26_2026 = {
   elevationGain: 60.7,
   weatherTemp: '23.7°C',
   weatherHumidity: '77%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 90,
   fatBurnGrams: 31.5,
   carbBurnGrams: 16.2,
@@ -183,7 +216,7 @@ const RUN_OCT_22_2026 = {
   elevationGain: 60.1,
   weatherTemp: '25.5°C',
   weatherHumidity: '67%',
-  wingateZone2Target: '105 - 121 BPM',
+  wingateZone2Target: '110 - 124 BPM',
   zone2TimePercent: 92,
   fatBurnGrams: 32.4,
   carbBurnGrams: 16.8,
@@ -904,6 +937,7 @@ const RUN_JUL_25_2026 = {
 
 const INITIAL_RUNS = [
   SYNCED_TODAY_RUN,
+  RUN_DEC_19_2026,
   RUN_DEC_15_2026,
   RUN_NOV_01_2026,
   RUN_OCT_29_2026,
@@ -933,11 +967,12 @@ const INITIAL_RUNS = [
   RUN_JUL_25_2026
 ];
 
-const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v10';
+const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v11';
 
 export default function StravaRunVisualizer() {
   const [runsList, setRunsList] = useState(() => {
     try {
+      localStorage.removeItem('optimus_ishai_strava_runs_v10');
       localStorage.removeItem('optimus_ishai_strava_runs_v9');
       localStorage.removeItem('optimus_ishai_strava_runs_v8');
       localStorage.removeItem('optimus_ishai_strava_runs_v7');
@@ -1039,7 +1074,7 @@ export default function StravaRunVisualizer() {
       // Make sure today run is loaded at top
       setRunsList(INITIAL_RUNS);
       setSelectedRunId(SYNCED_TODAY_RUN.id);
-      alert(`🔥 Latest ${SYNCED_TODAY_RUN.distanceKm} km Zone 2 Run (Dec 19) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
+      alert(`🔥 Latest ${SYNCED_TODAY_RUN.distanceKm} km Zone 2 Run (Dec 22) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
     }, 800);
   };
 

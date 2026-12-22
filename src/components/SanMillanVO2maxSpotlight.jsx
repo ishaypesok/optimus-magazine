@@ -415,7 +415,7 @@ export default function SanMillanVO2maxSpotlight() {
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white block">Heart Rate Ceiling</strong>
-                <span className="text-stone-400">114 BPM avg (Base: 105–121)</span>
+                <span className="text-stone-400">114 BPM avg (Base: 110–124)</span>
               </div>
             </div>
 

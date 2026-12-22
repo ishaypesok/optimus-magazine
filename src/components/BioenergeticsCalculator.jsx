@@ -7,6 +7,19 @@ import {
 import MetabolicTierBadge from './MetabolicTierBadge';
 
 export default function BioenergeticsCalculator() {
+  // Preset 0000000: Ishai's Actual Dec 22, 2026 Run (Post-10K Zone 2 Volume Step-Up — 5.97 km)
+  const ishaiDec22Preset = {
+    name: "Ishai's Dec 22 Real Run (Zone 2 Volume Step-Up)",
+    description: "Actual Apple Watch recorded 5.97 km Zone 2 run from December 22, 2026",
+    weight: 82.9,
+    restingHr: 52,
+    vo2max: 34.1,
+    maxHr: 175,
+    workoutHr: 113,
+    duration: 71.8,
+    distance: 5.97
+  };
+
   // Preset 000000: Ishai's Actual Dec 19, 2026 Run (Post-10K Zone 2 Efficiency Surge — 5.45 km)
   const ishaiDec19Preset = {
     name: "Ishai's Dec 19 Real Run (Zone 2 Efficiency)",
@@ -248,17 +261,18 @@ export default function BioenergeticsCalculator() {
   };
 
   // Input states
-  const [weight, setWeight] = useState(ishaiDec19Preset.weight);
-  const [restingHr, setRestingHr] = useState(ishaiDec19Preset.restingHr);
-  const [vo2max, setVo2max] = useState(ishaiDec19Preset.vo2max);
-  const [maxHr, setMaxHr] = useState(ishaiDec19Preset.maxHr);
-  const [workoutHr, setWorkoutHr] = useState(ishaiDec19Preset.workoutHr);
-  const [duration, setDuration] = useState(ishaiDec19Preset.duration);
-  const [activePreset, setActivePreset] = useState('ishai_dec19');
+  const [weight, setWeight] = useState(ishaiDec22Preset.weight);
+  const [restingHr, setRestingHr] = useState(ishaiDec22Preset.restingHr);
+  const [vo2max, setVo2max] = useState(ishaiDec22Preset.vo2max);
+  const [maxHr, setMaxHr] = useState(ishaiDec22Preset.maxHr);
+  const [workoutHr, setWorkoutHr] = useState(ishaiDec22Preset.workoutHr);
+  const [duration, setDuration] = useState(ishaiDec22Preset.duration);
+  const [activePreset, setActivePreset] = useState('ishai_dec22');
 
   const applyPreset = (presetKey) => {
     setActivePreset(presetKey);
-    let p = ishaiDec19Preset;
+    let p = ishaiDec22Preset;
+    if (presetKey === 'ishai_dec22') p = ishaiDec22Preset;
     if (presetKey === 'ishai_dec19') p = ishaiDec19Preset;
     if (presetKey === 'ishai_dec15') p = ishaiDec15Preset;
     if (presetKey === 'ishai_nov01') p = ishaiNov01Preset;
@@ -374,6 +388,26 @@ export default function BioenergeticsCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           
           <button
+            onClick={() => applyPreset('ishai_dec22')}
+            className={`p-3.5 rounded-xl text-left border transition flex flex-col justify-between ${
+              activePreset === 'ishai_dec22'
+                ? 'bg-emerald-700/80 border-emerald-400 text-white shadow-sm ring-2 ring-emerald-400/40'
+                : 'bg-white/10 border-white/15 text-stone-200 hover:bg-white/15'
+            }`}
+          >
+            <div>
+              <div className="font-extrabold text-xs flex items-center gap-1.5">
+                <span>🔥 Dec 22 Run (5.97 km)</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-900/90 text-[10px] text-emerald-200 font-mono">Latest AutoSync ✓</span>
+              </div>
+              <p className="text-[11px] text-stone-300 mt-1">1:11:50 • 113 BPM avg • 371 kcal</p>
+            </div>
+            <div className="text-[10px] font-mono text-emerald-300 pt-2 border-t border-white/10 mt-2">
+              82.9 kg • 52 RHR • 34.1 VO₂max
+            </div>
+          </button>
+
+          <button
             onClick={() => applyPreset('ishai_dec19')}
             className={`p-3.5 rounded-xl text-left border transition flex flex-col justify-between ${
               activePreset === 'ishai_dec19'
@@ -383,8 +417,8 @@ export default function BioenergeticsCalculator() {
           >
             <div>
               <div className="font-extrabold text-xs flex items-center gap-1.5">
-                <span>🔥 Dec 19 Run (5.45 km)</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-900/90 text-[10px] text-emerald-200 font-mono">Latest AutoSync ✓</span>
+                <span>Dec 19 Run (5.45 km)</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-900/90 text-[10px] text-emerald-200 font-mono">Zone 2 Efficiency ✓</span>
               </div>
               <p className="text-[11px] text-stone-300 mt-1">1:05:51 • 108 BPM avg • 309 kcal</p>
             </div>

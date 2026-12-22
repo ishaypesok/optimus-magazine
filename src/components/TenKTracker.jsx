@@ -97,6 +97,17 @@ export default function TenKTracker() {
     try {
       const defaultLogs = [
         {
+          id: 'log_dec_22_2026',
+          date: '2026-12-22',
+          type: 'Post-10K Zone 2 Volume Step-Up (Auto Export)',
+          dist: 5.97,
+          duration: '1:11:50',
+          pace: '12:02',
+          rpe: 3,
+          feeling: 'Strong Volume Step-Up • Nearly 6 km at Faster 12:02/km Pace • Rock-Steady 113 BPM Avg',
+          notes: 'Auto Export Sync (Dec 22, 12:49): 5.97 km in 1:11:50 (+0.52 km longer than Dec 19 at faster 12:02/km pace!) • 112.5 BPM Avg HR (Center of Zone 2 / FATmax) • 128 BPM Max • 371.1 kcal Active Energy • 112W Avg Power • 9,533 steps (132.7 SPM) • 341ms GCT • 8.65cm Vert Osc • Ultra-low 2.2% HR drift • Cardio Recovery 10 bpm!'
+        },
+        {
           id: 'log_dec_19_2026',
           date: '2026-12-19',
           type: 'Post-10K Zone 2 Efficiency Surge (Auto Export)',

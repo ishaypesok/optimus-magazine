@@ -27,7 +27,7 @@ const DEFAULT_PROFILE = {
   vesyncLeanBodyMassKg: 68.8,
   wingateSkinfoldBodyFatPercent: 32.34,
   wingateLeanBodyMassKg: 56.6,
-  testedLactateAtZone2: '1.29 – 2.06 mmol/L (105-121 BPM Base Range)',
+  testedLactateAtZone2: '1.29 – 2.06 mmol/L (110-124 BPM Base Range)',
   stressEchoDate: 'Oct 21, 2026',
   stressEchoFacility: 'Maccabi Healthcare Services (Kfar Saba)',
   stressEchoDoctor: 'Dr. Peri Yogev',
@@ -38,7 +38,7 @@ const DEFAULT_PROFILE = {
   stressEchoLVEF: '55% (Hyperdynamic contraction under stress, no wall motion defect)',
   stressEchoValve: 'Moderate Aortic Insufficiency (Moderate AI), thickened tricuspid valve',
   cardiologistClearance: "Prof. Yigal Abramovich (Oct 20, 2026): Cleared for flight/travel abroad",
-  bio: "Ishai is a dedicated runner and health longevity practitioner. Clinical blood lactate threshold and ergometry testing performed at the Wingate Institute Sports Medicine Center (by Ezekiel Frankel, Sc.M & Dr. Shira Ginzburg) established Ishai's Lactate Threshold Heart Rate (LTHR) at 136 BPM (7.2 km/h) with a peak test HR of 137 BPM and an exceptional VO₂ Peak of 34.1 ml/kg/min. Official Wingate report (Sep 1, 2026 • Corrected Sep 2, 2026) prescribes Ishai's Zone 2 aerobic base range at 105–121 BPM for outdoor running biomechanics. On Oct 21, 2026, Ishai completed a clinical Stress Echocardiogram at Maccabi (Bruce Protocol, 12 METS, 126 BPM) confirming zero ischemia, excellent LV contractility (EF 55%), and full functional clearance.",
+  bio: "Ishai is a dedicated runner and health longevity practitioner. Clinical blood lactate threshold and ergometry testing performed at the Wingate Institute Sports Medicine Center (by Ezekiel Frankel, Sc.M & Dr. Shira Ginzburg) established Ishai's Lactate Threshold Heart Rate (LTHR) at 136 BPM (7.2 km/h) with a peak test HR of 137 BPM and an exceptional VO₂ Peak of 34.1 ml/kg/min. Official Wingate report (Sep 1, 2026 • Corrected Sep 2, 2026) prescribes Ishai's Zone 2 aerobic base range at 110–124 BPM for outdoor running biomechanics. On Oct 21, 2026, Ishai completed a clinical Stress Echocardiogram at Maccabi (Bruce Protocol, 12 METS, 126 BPM) confirming zero ischemia, excellent LV contractility (EF 55%), and full functional clearance.",
 };
 
 export default function AthleteProfile() {

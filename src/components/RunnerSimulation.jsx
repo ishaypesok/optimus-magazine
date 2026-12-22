@@ -13,7 +13,7 @@ import {
 export default function RunnerSimulation() {
   const [isRunning, setIsRunning] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
-  const [selectedRunId, setSelectedRunId] = useState('dec19');
+  const [selectedRunId, setSelectedRunId] = useState('dec22');
   const [userVo2Max, setUserVo2Max] = useState(34.1);
   const [userWeightKg, setUserWeightKg] = useState(82.9);
   const [chartMode, setChartMode] = useState('calories'); // 'calories' | 'cumulative' | 'lactate'
@@ -21,18 +21,31 @@ export default function RunnerSimulation() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // New run input form state
-  const [newRunDate, setNewRunDate] = useState('19/12/2026');
-  const [newRunDuration, setNewRunDuration] = useState('65.8');
-  const [newRunDistance, setNewRunDistance] = useState('5.45');
-  const [newRunPace, setNewRunPace] = useState('12.08');
-  const [newRunHr, setNewRunHr] = useState('108');
-  const [newRunCalories, setNewRunCalories] = useState('309');
+  const [newRunDate, setNewRunDate] = useState('22/12/2026');
+  const [newRunDuration, setNewRunDuration] = useState('71.8');
+  const [newRunDistance, setNewRunDistance] = useState('5.97');
+  const [newRunPace, setNewRunPace] = useState('12.04');
+  const [newRunHr, setNewRunHr] = useState('113');
+  const [newRunCalories, setNewRunCalories] = useState('371');
 
   // Real runs list with verified Apple Watch Ultra telemetry
   const [runsList, setRunsList] = useState([
     {
+      id: 'dec22',
+      dateLabel: 'Dec 22, 2026 (🔥 Latest AutoSync • 5.97 km)',
+      durationMin: 71.8,
+      distanceKm: 5.97,
+      paceMinKm: 12.04,
+      avgHr: 113,
+      watchCalories: 371,
+      fatBurnGrams: 35.2,
+      carbBurnGrams: 21.5,
+      color: '#10b981',
+      note: 'Post-10K Zone 2 Volume Step-Up: 5.97 km in 1:11:50 (12:02/km — +0.52 km longer at faster pace!) • 112.5 BPM Avg HR • 128 BPM Max HR • 371.1 kcal Active • 112W Avg Power • 132.7 SPM Cadence • 8.65cm Vert Osc • Only 2.2% HR drift!'
+    },
+    {
       id: 'dec19',
-      dateLabel: 'Dec 19, 2026 (🔥 Latest AutoSync • 5.45 km)',
+      dateLabel: 'Dec 19, 2026 (AutoSync • 5.45 km)',
       durationMin: 65.8,
       distanceKm: 5.45,
       paceMinKm: 12.08,

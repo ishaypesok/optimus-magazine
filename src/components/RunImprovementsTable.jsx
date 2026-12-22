@@ -19,9 +19,28 @@ export const calcMitoAdaptationProxy = (paceVal, avgHr, hrDriftPercent, zone2Per
 
 const INITIAL_RUNS_DATA = [
   {
+    id: 'run-dec-22-2026',
+    date: 'Dec 22, 2026',
+    title: "🔥 Latest Outdoor Run (5.97 km • Apple Watch AutoSync • Post-10K Zone 2 Volume Step-Up)",
+    distanceKm: 5.97,
+    durationMin: 71.8,
+    paceStr: '12:02 min/km',
+    paceVal: 12.04,
+    avgHr: 113,
+    maxHr: 128,
+    powerWatts: 112,
+    zone2Percent: 93,
+    fatBurnGrams: 35.2,
+    carbBurnGrams: 21.5,
+    mitoScore: 98,
+    hrDriftPercent: 2.2,
+    lthrMargin: '-23 BPM',
+    note: 'Post-10K Volume Step-Up: 5.97 km in 1:11:50 (+0.52 km longer at faster 12:02/km pace!) • 112.5 BPM Avg HR (Zone 2: 110–124 BPM • 93% ≤124 BPM) • 128 BPM Max • 371.1 kcal • 112W Avg Power • 9,533 steps (132.7 SPM) • 341ms GCT • 8.65cm Vert Osc • Ultra-low 2.2% HR drift • Cardio Recovery 10 bpm!'
+  },
+  {
     id: 'run-dec-19-2026',
     date: 'Dec 19, 2026',
-    title: "🔥 Latest Outdoor Run (5.45 km • Apple Watch AutoSync • Post-10K Zone 2 Efficiency Surge)",
+    title: "Outdoor Run (5.45 km • Apple Watch AutoSync • Post-10K Zone 2 Efficiency Surge)",
     distanceKm: 5.45,
     durationMin: 65.8,
     paceStr: '12:05 min/km',
@@ -481,11 +500,12 @@ export default function RunImprovementsTable({ prevPage, nextPage, setPage } = {
   const topScrollContainerRef = useRef(null);
   const [tableScrollWidth, setTableScrollWidth] = useState(1400);
 
-  const STORAGE_KEY = 'optimus_ishai_runs_v10';
+  const STORAGE_KEY = 'optimus_ishai_runs_v11';
 
   const [runs, setRuns] = useState(() => {
     // Purge outdated caches from earlier versions
     try {
+      localStorage.removeItem('optimus_ishai_runs_v10');
       localStorage.removeItem('optimus_ishai_runs_v9');
       localStorage.removeItem('optimus_ishai_runs_v8');
       localStorage.removeItem('optimus_ishai_runs_v7');
