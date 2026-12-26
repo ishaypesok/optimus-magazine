@@ -13,7 +13,7 @@ import {
 export default function RunnerSimulation() {
   const [isRunning, setIsRunning] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
-  const [selectedRunId, setSelectedRunId] = useState('dec22');
+  const [selectedRunId, setSelectedRunId] = useState('dec26');
   const [userVo2Max, setUserVo2Max] = useState(34.1);
   const [userWeightKg, setUserWeightKg] = useState(82.9);
   const [chartMode, setChartMode] = useState('calories'); // 'calories' | 'cumulative' | 'lactate'
@@ -21,18 +21,31 @@ export default function RunnerSimulation() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // New run input form state
-  const [newRunDate, setNewRunDate] = useState('22/12/2026');
-  const [newRunDuration, setNewRunDuration] = useState('71.8');
-  const [newRunDistance, setNewRunDistance] = useState('5.97');
-  const [newRunPace, setNewRunPace] = useState('12.04');
-  const [newRunHr, setNewRunHr] = useState('113');
-  const [newRunCalories, setNewRunCalories] = useState('371');
+  const [newRunDate, setNewRunDate] = useState('26/12/2026');
+  const [newRunDuration, setNewRunDuration] = useState('72.5');
+  const [newRunDistance, setNewRunDistance] = useState('6.04');
+  const [newRunPace, setNewRunPace] = useState('12.01');
+  const [newRunHr, setNewRunHr] = useState('110');
+  const [newRunCalories, setNewRunCalories] = useState('360');
 
   // Real runs list with verified Apple Watch Ultra telemetry
   const [runsList, setRunsList] = useState([
     {
+      id: 'dec26',
+      dateLabel: 'Dec 26, 2026 (🔥 Latest AutoSync • 6.04 km)',
+      durationMin: 72.5,
+      distanceKm: 6.04,
+      paceMinKm: 12.01,
+      avgHr: 110,
+      watchCalories: 360,
+      fatBurnGrams: 34.8,
+      carbBurnGrams: 18.6,
+      color: '#10b981',
+      note: '6 km Zone 2 Efficiency Breakthrough: 6.04 km in 1:12:31 (12:01/km — farther & faster than Dec 22 at 2.6 BPM lower HR!) • 109.9 BPM Avg HR • 127 BPM Max HR • 359.6 kcal Active • 109W Avg Power • 135.2 SPM Cadence • 337ms GCT • Ultra-tight 1.0% HR drift • Cardio Recovery 11.9 bpm!'
+    },
+    {
       id: 'dec22',
-      dateLabel: 'Dec 22, 2026 (🔥 Latest AutoSync • 5.97 km)',
+      dateLabel: 'Dec 22, 2026 (AutoSync • 5.97 km)',
       durationMin: 71.8,
       distanceKm: 5.97,
       paceMinKm: 12.04,

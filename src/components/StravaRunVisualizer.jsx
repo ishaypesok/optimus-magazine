@@ -6,8 +6,41 @@ import {
 } from 'lucide-react';
 
 const SYNCED_TODAY_RUN = {
+  id: 'run-dec-26-2026-synced',
+  title: "🔥 Latest Outdoor Run (6.04 km • Auto Export AutoSync • 6 km Zone 2 Efficiency Breakthrough)",
+  date: 'Dec 26, 2026 • 12:34',
+  device: 'Apple Watch Ultra',
+  sourceApp: 'Health Auto Export AutoSync',
+  durationMinutes: 72.5,
+  distanceKm: 6.04,
+  avgPace: '12:01 min/km',
+  avgHeartRate: 110,
+  maxHeartRate: 127,
+  calories: 360,
+  vo2max: 34.1,
+  powerWatts: 109,
+  elevationGain: 0,
+  weatherTemp: '17.5°C',
+  weatherHumidity: '58%',
+  wingateZone2Target: '110 - 124 BPM',
+  zone2TimePercent: 97,
+  fatBurnGrams: 34.8,
+  carbBurnGrams: 18.6,
+  mitochondrialEfficiencyScore: 99,
+  lthrMargin: '-26 BPM below LTHR (136 BPM)',
+  coordinates: [
+    { x: 40, y: 188, hr: 92, zone: 'Zone 1' },
+    { x: 150, y: 114, hr: 114, zone: 'Zone 2' },
+    { x: 270, y: 124, hr: 111, zone: 'Zone 2' },
+    { x: 390, y: 121, hr: 112, zone: 'Zone 2' },
+    { x: 500, y: 98, hr: 118, zone: 'Zone 2' },
+    { x: 570, y: 110, hr: 115, zone: 'Zone 2' }
+  ]
+};
+
+const RUN_DEC_22_2026 = {
   id: 'run-dec-22-2026-synced',
-  title: "🔥 Latest Outdoor Run (5.97 km • Auto Export AutoSync • Post-10K Zone 2 Volume Step-Up)",
+  title: "Outdoor Run (5.97 km • Auto Export AutoSync • Post-10K Zone 2 Volume Step-Up)",
   date: 'Dec 22, 2026 • 12:49',
   device: 'Apple Watch Ultra',
   sourceApp: 'Health Auto Export AutoSync',
@@ -937,6 +970,7 @@ const RUN_JUL_25_2026 = {
 
 const INITIAL_RUNS = [
   SYNCED_TODAY_RUN,
+  RUN_DEC_22_2026,
   RUN_DEC_19_2026,
   RUN_DEC_15_2026,
   RUN_NOV_01_2026,
@@ -967,11 +1001,12 @@ const INITIAL_RUNS = [
   RUN_JUL_25_2026
 ];
 
-const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v11';
+const STRAVA_STORAGE_KEY = 'optimus_ishai_strava_runs_v12';
 
 export default function StravaRunVisualizer() {
   const [runsList, setRunsList] = useState(() => {
     try {
+      localStorage.removeItem('optimus_ishai_strava_runs_v11');
       localStorage.removeItem('optimus_ishai_strava_runs_v10');
       localStorage.removeItem('optimus_ishai_strava_runs_v9');
       localStorage.removeItem('optimus_ishai_strava_runs_v8');
@@ -1074,7 +1109,7 @@ export default function StravaRunVisualizer() {
       // Make sure today run is loaded at top
       setRunsList(INITIAL_RUNS);
       setSelectedRunId(SYNCED_TODAY_RUN.id);
-      alert(`🔥 Latest ${SYNCED_TODAY_RUN.distanceKm} km Zone 2 Run (Dec 22) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
+      alert(`🔥 Latest ${SYNCED_TODAY_RUN.distanceKm} km Zone 2 Run (Dec 26) successfully synced! (Avg HR ${SYNCED_TODAY_RUN.avgHeartRate} BPM loaded)`);
     }, 800);
   };
 

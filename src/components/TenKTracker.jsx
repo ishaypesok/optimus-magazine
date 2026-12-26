@@ -97,6 +97,17 @@ export default function TenKTracker() {
     try {
       const defaultLogs = [
         {
+          id: 'log_dec_26_2026',
+          date: '2026-12-26',
+          type: '6 km Zone 2 Efficiency Breakthrough (Auto Export)',
+          dist: 6.04,
+          duration: '1:12:31',
+          pace: '12:01',
+          rpe: 3,
+          feeling: 'Crossed 6 km at 2.6 BPM Lower HR (110 BPM Avg) • 97% ≤124 BPM • 1.0% HR Drift',
+          notes: 'Auto Export Sync (Dec 26, 12:34): 6.04 km in 1:12:31 (12:01/km — farther & faster than Dec 22 at 2.6 BPM lower HR!) • 109.9 BPM Avg HR (97% ≤124 BPM) • 127 BPM Max • 359.6 kcal Active Energy • 109W Avg Power • 9,808 steps (135.2 SPM) • 337ms GCT • 8.63cm Vert Osc • Ultra-tight 1.0% steady-state HR drift • Cardio Recovery 11.9 bpm!'
+        },
+        {
           id: 'log_dec_22_2026',
           date: '2026-12-22',
           type: 'Post-10K Zone 2 Volume Step-Up (Auto Export)',
