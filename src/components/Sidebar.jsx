@@ -65,6 +65,8 @@ export const PAGES_LIST = [
   { id: 40, title: 'Mitochondrial Biogenesis Masterclass: Rebuilding Cellular Powerhouses at 65+ (Zone 2 vs. HIIT)', label: 'Article 40: Mito Biogenesis & HIIT', category: 'Deep Physiology', icon: Dna, badge: '⚡ Flagship 65+' },
   { id: 41, title: 'Targeting Visceral & Abdominal Fat: Bioenergetics of Running, Receptor Densities & Lipolysis', label: 'Article 41: Visceral & Belly Fat Science', category: 'Deep Physiology', icon: Flame, badge: '🔥 Visceral Fat' },
   { id: 42, title: 'Alan Couzens & BMJ Medicine: Multi-Sport Longevity (-19% Mortality) & Walking Base', label: 'Article 42: Multi-Sport & Walking Longevity', category: 'Expert Spotlights', icon: Trophy, badge: '🚶 -19% Mortality' },
+  { id: 43, title: 'Post-Run Waist & Lower Back Exercise Guide (Release & Core Stability)', label: 'Article 43: Waist Pain Recovery Guide', category: 'Protocols', icon: Activity, badge: '🧘 Waist Relief' },
+  { id: 44, title: 'At-Home Dumbbell Strength Routine (2×/Week for Metabolic Age & Brain Health)', label: 'Article 44: Dumbbell Strength Routine', category: 'Protocols', icon: Dumbbell, badge: '🏋️ Home Strength' },
 ];
 
 export default function Sidebar({

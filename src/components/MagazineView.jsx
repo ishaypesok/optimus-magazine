@@ -46,6 +46,8 @@ import SanMillanZone2MetabolicState from './SanMillanZone2MetabolicState';
 import MitochondrialBiogenesisMasterclass from './MitochondrialBiogenesisMasterclass';
 import VisceralFatMasterclass from './VisceralFatMasterclass';
 import MultiSportLongevityMasterclass from './MultiSportLongevityMasterclass';
+import WaistPainRecoveryGuide from './WaistPainRecoveryGuide';
+import HomeDumbbellStrengthRoutine from './HomeDumbbellStrengthRoutine';
 import MagazineFrontCover from './MagazineFrontCover';
 import MagazineTableOfContents from './MagazineTableOfContents';
 import { PAGES_LIST } from './Sidebar';
@@ -315,6 +317,8 @@ export default function MagazineView({ currentZoneId, setCurrentZoneId, activeAr
       case 40: return <MitochondrialBiogenesisMasterclass />;
       case 41: return <VisceralFatMasterclass />;
       case 42: return <MultiSportLongevityMasterclass />;
+      case 43: return <WaistPainRecoveryGuide />;
+      case 44: return <HomeDumbbellStrengthRoutine />;
       default: return <ForewordMission setPage={setPage} />;
     }
   };
