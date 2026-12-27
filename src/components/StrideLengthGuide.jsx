@@ -231,10 +231,10 @@ export default function StrideLengthGuide() {
         <div className="mx-5 sm:mx-6 mb-5 sm:mb-6 p-4 rounded-2xl bg-emerald-950 text-white border border-emerald-800 space-y-1.5 text-xs sm:text-sm">
           <div className="font-extrabold text-emerald-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
             <Watch className="w-3.5 h-3.5" />
-            Zone 2 Reality Check (101–120 BPM)
+            Zone 2 Reality Check (110–124 BPM)
           </div>
           <p className="text-stone-100 leading-relaxed">
-            <strong>Do not force a big back-kick during Zone 2 runs.</strong> Wide rear extension only happens at faster speeds; forcing it at easy pace will push your heart rate above 120 BPM. During Zone 2, keep your stride short, quiet, and compact—focus only on <strong>landing softly under your hips</strong>. Real stride gains at the same heart rate come gradually from hip mobility, at-home hamstring/glute strength (Article 46), and optional 15-second Smooth Glides at the end of a run.
+            <strong>Do not force a big back-kick during Zone 2 runs.</strong> Wide rear extension only happens at faster speeds; forcing it at easy pace will push your heart rate above 124 BPM. During Zone 2, keep your stride short, quiet, and compact—focus only on <strong>landing softly under your hips</strong>. Real stride gains at the same heart rate come gradually from hip mobility, at-home hamstring/glute strength (Article 46), and optional 15-second Smooth Glides at the end of a run.
           </p>
         </div>
       </section>
