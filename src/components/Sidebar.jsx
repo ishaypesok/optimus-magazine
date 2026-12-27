@@ -68,6 +68,7 @@ export const PAGES_LIST = [
   { id: 43, title: 'Post-Run Waist & Lower Back Exercise Guide (Release & Core Stability)', label: 'Article 43: Waist Pain Recovery Guide', category: 'Protocols', icon: Activity, badge: '🧘 Waist Relief' },
   { id: 44, title: 'At-Home Dumbbell Strength Routine (2×/Week for Metabolic Age & Brain Health)', label: 'Article 44: Dumbbell Strength Routine', category: 'Protocols', icon: Dumbbell, badge: '🏋️ Home Strength' },
   { id: 45, title: 'Step-by-Step Visual Guide to a Longer, Smoother Stride', label: 'Article 45: Visual Stride Guide', category: 'Protocols', icon: Activity, badge: '🏃 Stride Pictures' },
+  { id: 46, title: 'At-Home Hamstring Strength Guide (Step-by-Step Pictures)', label: 'Article 46: Home Hamstring Guide', category: 'Protocols', icon: Dumbbell, badge: '🦵 Hamstrings' },
 ];
 
 export default function Sidebar({

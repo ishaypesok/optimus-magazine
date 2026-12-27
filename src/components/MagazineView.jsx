@@ -49,6 +49,7 @@ import MultiSportLongevityMasterclass from './MultiSportLongevityMasterclass';
 import WaistPainRecoveryGuide from './WaistPainRecoveryGuide';
 import HomeDumbbellStrengthRoutine from './HomeDumbbellStrengthRoutine';
 import StrideLengthGuide from './StrideLengthGuide';
+import HomeHamstringGuide from './HomeHamstringGuide';
 import MagazineFrontCover from './MagazineFrontCover';
 import MagazineTableOfContents from './MagazineTableOfContents';
 import { PAGES_LIST } from './Sidebar';
@@ -321,6 +322,7 @@ export default function MagazineView({ currentZoneId, setCurrentZoneId, activeAr
       case 43: return <WaistPainRecoveryGuide />;
       case 44: return <HomeDumbbellStrengthRoutine />;
       case 45: return <StrideLengthGuide />;
+      case 46: return <HomeHamstringGuide />;
       default: return <ForewordMission setPage={setPage} />;
     }
   };

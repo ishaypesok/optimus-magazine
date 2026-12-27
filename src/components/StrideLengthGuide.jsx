@@ -181,6 +181,64 @@ export default function StrideLengthGuide() {
         </div>
       </div>
 
+      {/* 4-FRAME SLOW-MOTION PUSH-BACK SEQUENCE */}
+      <section className="rounded-3xl bg-white border border-stone-200 shadow-sm overflow-hidden">
+        <div className="p-5 sm:p-6 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider border border-emerald-200">
+              Slow-Motion Breakdown
+            </span>
+            <h3 className="text-xl font-black text-stone-900">
+              How a Smooth Push-Back Stride Works (4 Frames)
+            </h3>
+          </div>
+          <button
+            onClick={() => setLightboxImg({ src: './stride-pushback-sequence.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence' })}
+            className="px-3 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition"
+          >
+            <ZoomIn className="w-3.5 h-3.5" /> Zoom Full View
+          </button>
+        </div>
+
+        <div className="bg-white p-3 sm:p-5 flex items-center justify-center border-b border-stone-200">
+          <img
+            src="./stride-pushback-sequence.jpg"
+            alt="4-Frame Slow-Motion Running Stride and Push-Back Sequence"
+            onClick={() => setLightboxImg({ src: './stride-pushback-sequence.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence' })}
+            className="w-full h-auto rounded-2xl object-contain cursor-zoom-in"
+          />
+        </div>
+
+        <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="font-black text-emerald-900">1. Land Under Hips</div>
+            <p className="text-stone-600 leading-relaxed">Foot lands lightly right on the vertical hip line with a soft knee—no heel braking out in front.</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+            <div className="font-black text-emerald-900">2. Push Back</div>
+            <p className="text-stone-700 leading-relaxed">Sweep the ground backward behind your hips using your glutes, hamstrings, and calf like a kick scooter.</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="font-black text-emerald-900">3. Open Behind</div>
+            <p className="text-stone-600 leading-relaxed">Let the pushing leg extend smoothly behind you while your opposite elbow swings back past your ribs.</p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="font-black text-emerald-900">4. Relaxed Swing</div>
+            <p className="text-stone-600 leading-relaxed">Back heel folds up naturally as your knee glides forward effortlessly to land right back under your hips.</p>
+          </div>
+        </div>
+
+        <div className="mx-5 sm:mx-6 mb-5 sm:mb-6 p-4 rounded-2xl bg-emerald-950 text-white border border-emerald-800 space-y-1.5 text-xs sm:text-sm">
+          <div className="font-extrabold text-emerald-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+            <Watch className="w-3.5 h-3.5" />
+            Zone 2 Reality Check (101–120 BPM)
+          </div>
+          <p className="text-stone-100 leading-relaxed">
+            <strong>Do not force a big back-kick during Zone 2 runs.</strong> Wide rear extension only happens at faster speeds; forcing it at easy pace will push your heart rate above 120 BPM. During Zone 2, keep your stride short, quiet, and compact—focus only on <strong>landing softly under your hips</strong>. Real stride gains at the same heart rate come gradually from hip mobility, at-home hamstring/glute strength (Article 46), and optional 15-second Smooth Glides at the end of a run.
+          </p>
+        </div>
+      </section>
+
       {/* ILLUSTRATED STEPS */}
       <div className="space-y-6">
         {STRIDE_STEPS.map((step) => {
