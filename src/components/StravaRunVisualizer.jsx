@@ -9,7 +9,7 @@ const SYNCED_TODAY_RUN = {
   id: 'run-dec-26-2026-synced',
   title: "🔥 Latest Outdoor Run (6.04 km • Auto Export AutoSync • 6 km Zone 2 Efficiency Breakthrough)",
   date: 'Dec 26, 2026 • 12:34',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 72.5,
   distanceKm: 6.04,
@@ -42,7 +42,7 @@ const RUN_DEC_22_2026 = {
   id: 'run-dec-22-2026-synced',
   title: "Outdoor Run (5.97 km • Auto Export AutoSync • Post-10K Zone 2 Volume Step-Up)",
   date: 'Dec 22, 2026 • 12:49',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 71.8,
   distanceKm: 5.97,
@@ -75,7 +75,7 @@ const RUN_DEC_19_2026 = {
   id: 'run-dec-19-2026-synced',
   title: "Outdoor Run (5.45 km • Auto Export AutoSync • Post-10K Zone 2 Efficiency Surge)",
   date: 'Dec 19, 2026 • 12:36',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 65.8,
   distanceKm: 5.45,
@@ -108,7 +108,7 @@ const RUN_DEC_15_2026 = {
   id: 'run-dec-15-2026-synced',
   title: "Outdoor Run (5.47 km • Auto Export AutoSync • Post-10K Zone 2 Maintenance)",
   date: 'Dec 15, 2026 • 12:12',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 68.8,
   distanceKm: 5.47,
@@ -140,7 +140,7 @@ const RUN_NOV_01_2026 = {
   id: 'run-nov-01-2026-synced',
   title: "🏆 10K CHAMPION RUN! (10.20 km • Auto Export AutoSync • Official 10K Milestone Achieved)",
   date: 'Nov 01, 2026 • 18:39',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 126.5,
   distanceKm: 10.20,
@@ -172,7 +172,7 @@ const RUN_OCT_29_2026 = {
   id: 'run-oct-29-2026-synced',
   title: "Previous Outdoor Run (7.63 km • Auto Export AutoSync • Week 6 Pre-10K Step-Up)",
   date: 'Oct 29, 2026 • 18:57',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 91.3,
   distanceKm: 7.63,
@@ -204,7 +204,7 @@ const RUN_OCT_26_2026 = {
   id: 'run-oct-26-2026-synced',
   title: "Previous Outdoor Run (5.98 km • Auto Export AutoSync • Week 5 Aerobic Base Cruise)",
   date: 'Oct 26, 2026 • 18:26',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 68.6,
   distanceKm: 5.98,
@@ -236,7 +236,7 @@ const RUN_OCT_22_2026 = {
   id: 'run-oct-22-2026-synced',
   title: "Previous Outdoor Run (5.46 km • Auto Export AutoSync • Week 5 Steady Cruise)",
   date: 'Oct 22, 2026 • 19:04',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 67.9,
   distanceKm: 5.46,
@@ -268,7 +268,7 @@ const RUN_OCT_10_2026 = {
   id: 'run-oct-10-2026-synced',
   title: "Previous Outdoor Run (6.51 km • Auto Export AutoSync • Week 4 Base Re-Expansion)",
   date: 'Oct 10, 2026 • 19:29',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 76.5,
   distanceKm: 6.51,
@@ -300,7 +300,7 @@ const RUN_OCT_07_2026 = {
   id: 'run-oct-07-2026-synced',
   title: "Previous Outdoor Run (5.66 km • Auto Export AutoSync • Week 3 Consolidation Complete)",
   date: 'Oct 07, 2026 • 19:56',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 62.5,
   distanceKm: 5.66,
@@ -332,7 +332,7 @@ const RUN_OCT_04_2026 = {
   id: 'run-oct-04-2026-synced',
   title: "Previous Outdoor Run (5.16 km • Auto Export AutoSync • Week 3 Consolidation)",
   date: 'Oct 04, 2026 • 19:36',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 58.4,
   distanceKm: 5.16,
@@ -364,7 +364,7 @@ const RUN_OCT_01_2026 = {
   id: 'run-oct-01-2026-synced',
   title: "Previous Outdoor Run (4.77 km • Auto Export AutoSync • Week 3 Deload)",
   date: 'Oct 01, 2026 • 19:39',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 53.9,
   distanceKm: 4.77,
@@ -396,7 +396,7 @@ const RUN_SEP_28_2026 = {
   id: 'run-sep-28-2026-synced',
   title: "Previous Outdoor Run (7.59 km • Auto Export AutoSync • Distance Record 🏆)",
   date: 'Sep 28, 2026 • 19:44',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 88.2,
   distanceKm: 7.59,
@@ -428,7 +428,7 @@ const RUN_SEP_25_2026 = {
   id: 'run-sep-25-2026-synced',
   title: "Previous Outdoor Run (6.49 km • Auto Export AutoSync)",
   date: 'Sep 25, 2026 • 19:19',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 73.6,
   distanceKm: 6.49,
@@ -460,7 +460,7 @@ const RUN_SEP_22_2026 = {
   id: 'run-sep-22-2026-synced',
   title: "Previous Outdoor Run (6.29 km • Auto Export AutoSync)",
   date: 'Sep 22, 2026 • 19:46',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 74.0,
   distanceKm: 6.29,
@@ -492,7 +492,7 @@ const RUN_SEP_19_2026 = {
   id: 'run-sep-19-2026-synced',
   title: "Previous Outdoor Run (7.11 km Record 🏆 • Auto Export AutoSync)",
   date: 'Sep 19, 2026 • 18:57',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 84.2,
   distanceKm: 7.11,
@@ -524,7 +524,7 @@ const RUN_SEP_16_2026 = {
   id: 'run-sep-16-2026-synced',
   title: "Previous Outdoor Run (6.51 km • Auto Export AutoSync)",
   date: 'Sep 16, 2026 • 19:37',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 77.6,
   distanceKm: 6.51,
@@ -556,7 +556,7 @@ const RUN_SEP_13_2026 = {
   id: 'run-sep-13-2026-synced',
   title: "Previous Outdoor Run (6.59 km Record 🏆 • Auto Export AutoSync)",
   date: 'Sep 13, 2026 • 19:43',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 79.3,
   distanceKm: 6.59,
@@ -588,7 +588,7 @@ const RUN_SEP_07_2026 = {
   id: 'run-sep-07-2026-synced',
   title: "Previous Outdoor Run (6.46 km Record • Post-Wingate Aerobic Base)",
   date: 'Sep 7, 2026 • 19:42',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 78.3,
   distanceKm: 6.46,
@@ -620,7 +620,7 @@ const RUN_SEP_03_2026 = {
   id: 'run-sep-03-2026-synced',
   title: "Previous Outdoor Run (6.00 km • Post-Wingate Aerobic Base)",
   date: 'Sep 3, 2026 • 19:26',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export AutoSync',
   durationMinutes: 71.0,
   distanceKm: 6.00,
@@ -652,7 +652,7 @@ const RUN_AUG_27_2026 = {
   id: 'run-aug-27-2026-synced',
   title: "Previous Outdoor Run (6.13 km Record • Apple Watch)",
   date: 'Aug 27, 2026 • 19:54',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Health AutoSync',
   durationMinutes: 69.9,
   distanceKm: 6.13,
@@ -684,7 +684,7 @@ const RUN_AUG_24_2026 = {
   id: 'run-aug-24-2026-synced',
   title: 'Previous Base Run (Aug 24 • 6.11 km)',
   date: 'Aug 24, 2026 • 19:27',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Health AutoSync',
   durationMinutes: 72.3,
   distanceKm: 6.11,
@@ -716,7 +716,7 @@ const RUN_AUG_21_2026 = {
   id: 'run-aug-21-2026-synced',
   title: 'Previous Base Run (Aug 21)',
   date: 'Aug 21, 2026 • 20:15',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Health AutoSync',
   durationMinutes: 63.5,
   distanceKm: 5.52,
@@ -748,7 +748,7 @@ const PREVIOUS_RUN = {
   id: 'run-aug-19-2026',
   title: 'Base Aerobic Run (Aug 19)',
   date: 'Aug 19, 2026',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 52,
   distanceKm: 4.80,
@@ -780,7 +780,7 @@ const RUN_AUG_15_2026 = {
   id: 'run-aug-15-2026',
   title: 'Mid-Month Aerobic Base (Aug 15)',
   date: 'Aug 15, 2026 • 19:40',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 58.5,
   distanceKm: 5.20,
@@ -812,7 +812,7 @@ const RUN_AUG_12_HEALTH_AUTO_EXPORT = {
   id: 'run-aug-12-2026-health-autoexport',
   title: 'Outdoor Run (Health Auto Export)',
   date: 'Aug 12, 2026 • 20:03',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Health Auto Export',
   durationMinutes: 66.3,
   distanceKm: 5.56,
@@ -844,7 +844,7 @@ const RUN_AUG_08_2026 = {
   id: 'run-aug-08-2026',
   title: 'Aerobic Foundation Run (Aug 8)',
   date: 'Aug 8, 2026 • 19:15',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 50.0,
   distanceKm: 4.50,
@@ -876,7 +876,7 @@ const RUN_AUG_04_2026 = {
   id: 'run-aug-04-2026',
   title: 'Base Progression Run (Aug 4)',
   date: 'Aug 4, 2026 • 19:50',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 56.0,
   distanceKm: 5.00,
@@ -908,7 +908,7 @@ const RUN_JUL_30_2026 = {
   id: 'run-jul-30-2026',
   title: 'Late July Zone 2 Session (Jul 30)',
   date: 'Jul 30, 2026 • 20:10',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 48.0,
   distanceKm: 4.20,
@@ -940,7 +940,7 @@ const RUN_JUL_25_2026 = {
   id: 'run-jul-25-2026',
   title: 'Initial Base Building Run (Jul 25)',
   date: 'Jul 25, 2026 • 19:30',
-  device: 'Apple Watch Ultra',
+  device: 'Apple Watch Ultra 4',
   sourceApp: 'Apple Workout',
   durationMinutes: 45.0,
   distanceKm: 3.80,
@@ -1201,7 +1201,7 @@ export default function StravaRunVisualizer() {
           id: `run-${Date.now()}`,
           title: file.name.replace(/\.[^/.]+$/, "").replace(/^HealthAutoExport-?/, "Health Auto Export Run "),
           date: runDate,
-          device: "Apple Watch Ultra",
+          device: "Apple Watch Ultra 4",
           sourceApp: "Health Auto Export",
           durationMinutes: Math.round(durMins * 10) / 10,
           distanceKm: Math.round(dist * 100) / 100,
@@ -1260,7 +1260,7 @@ export default function StravaRunVisualizer() {
       id: `run-${Date.now()}`,
       title: newTitle || "Today's Run",
       date: `Today (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`,
-      device: 'Apple Watch Ultra',
+      device: 'Apple Watch Ultra 4',
       sourceApp: 'Manual Log',
       durationMinutes: mins,
       distanceKm: dist,
@@ -1310,17 +1310,17 @@ export default function StravaRunVisualizer() {
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold uppercase tracking-wider border border-emerald-400/30 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Synced from Apple Watch Ultra
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Synced from Apple Watch Ultra 4
               </span>
               <span className="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase tracking-wider border border-amber-400/30 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-amber-400" /> Today's Run ({todayRun.date.includes('Aug') ? (todayRun.date.match(/Aug \d+/)?.[0] || 'Aug 24') : 'Aug 24'})
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-              Apple Watch Ultra Telemetry Center
+              Apple Watch Ultra 4 Telemetry Center
             </h2>
             <p className="text-stone-300 text-xs sm:text-sm font-medium max-w-2xl leading-relaxed">
-              🎉 <strong>Apple Watch Ultra AutoSync Active!</strong> 774 high-frequency Heart Rate telemetry points, GPS metrics, and running power extracted directly from Apple Health.
+              🎉 <strong>Apple Watch Ultra 4 AutoSync Active!</strong> 774 high-frequency Heart Rate telemetry points, GPS metrics, and running power extracted directly from Apple Health.
             </p>
           </div>
 
@@ -1781,7 +1781,7 @@ export default function StravaRunVisualizer() {
             <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" /> Click any point or bar on the chart above to inspect that workout's dual-frequency GPS route and full Apple Watch telemetry below.
             </span>
-            <span className="text-slate-500 text-[11px] font-mono">10 Workouts • Apple Watch Ultra Telemetry</span>
+            <span className="text-slate-500 text-[11px] font-mono">10 Workouts • Apple Watch Ultra 4 Telemetry</span>
           </div>
         </div>
       </div>
@@ -1901,7 +1901,7 @@ export default function StravaRunVisualizer() {
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-black text-stone-900 flex items-center gap-2">
                 <Compass className="w-4 h-4 text-emerald-700" />
-                <span>Apple Watch Ultra GPS Telemetry Line</span>
+                <span>Apple Watch Ultra 4 GPS Telemetry Line</span>
               </h4>
               <div className="flex items-center gap-3 text-xs font-semibold">
                 <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-emerald-500 inline-block" /> Zone 2 (105-117 BPM)</span>

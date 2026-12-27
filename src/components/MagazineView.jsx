@@ -48,6 +48,7 @@ import VisceralFatMasterclass from './VisceralFatMasterclass';
 import MultiSportLongevityMasterclass from './MultiSportLongevityMasterclass';
 import WaistPainRecoveryGuide from './WaistPainRecoveryGuide';
 import HomeDumbbellStrengthRoutine from './HomeDumbbellStrengthRoutine';
+import StrideLengthGuide from './StrideLengthGuide';
 import MagazineFrontCover from './MagazineFrontCover';
 import MagazineTableOfContents from './MagazineTableOfContents';
 import { PAGES_LIST } from './Sidebar';
@@ -319,6 +320,7 @@ export default function MagazineView({ currentZoneId, setCurrentZoneId, activeAr
       case 42: return <MultiSportLongevityMasterclass />;
       case 43: return <WaistPainRecoveryGuide />;
       case 44: return <HomeDumbbellStrengthRoutine />;
+      case 45: return <StrideLengthGuide />;
       default: return <ForewordMission setPage={setPage} />;
     }
   };

@@ -17,7 +17,7 @@ export const PAGES_LIST = [
   // TIER 1: ESSENTIAL CORE & ATHLETE DATA (HIGHEST PRIORITY)
   { id: 1, title: "Editor's Foreword & Mission", label: 'Article 1: Foreword & Mission', category: 'Fundamentals', icon: BookOpen, badge: '📰 Mission' },
   { id: 2, title: 'Ishai Athlete Profile', label: 'Article 2: Ishai Profile', category: 'Personal Data', icon: User, badge: '👤 Profile' },
-  { id: 3, title: 'Apple Watch Ultra Telemetry & Runs', label: 'Article 3: Watch Runs & Telemetry', category: 'Personal Data', icon: Heart, badge: '⌚ Telemetry' },
+  { id: 3, title: 'Apple Watch Ultra 4 Telemetry & Runs', label: 'Article 3: Watch Runs & Telemetry', category: 'Personal Data', icon: Heart, badge: '⌚ Telemetry' },
   { id: 4, title: 'What is Zone 2? (Easy Intro)', label: 'Article 4: What is Zone 2?', category: 'Fundamentals', icon: Smile, badge: 'Beginner' },
   { id: 5, title: 'FATmax Science & Bioenergetics', label: 'Article 5: FATmax Science', category: 'Fundamentals', icon: Flame, badge: 'Core' },
   { id: 6, title: 'Wingate Lab Test Prep & Entry', label: 'Article 6: Wingate Lab Prep', category: 'Protocols', icon: Calendar, badge: '🔬 Wingate Prep' },
@@ -67,6 +67,7 @@ export const PAGES_LIST = [
   { id: 42, title: 'Alan Couzens & BMJ Medicine: Multi-Sport Longevity (-19% Mortality) & Walking Base', label: 'Article 42: Multi-Sport & Walking Longevity', category: 'Expert Spotlights', icon: Trophy, badge: '🚶 -19% Mortality' },
   { id: 43, title: 'Post-Run Waist & Lower Back Exercise Guide (Release & Core Stability)', label: 'Article 43: Waist Pain Recovery Guide', category: 'Protocols', icon: Activity, badge: '🧘 Waist Relief' },
   { id: 44, title: 'At-Home Dumbbell Strength Routine (2×/Week for Metabolic Age & Brain Health)', label: 'Article 44: Dumbbell Strength Routine', category: 'Protocols', icon: Dumbbell, badge: '🏋️ Home Strength' },
+  { id: 45, title: 'Step-by-Step Visual Guide to a Longer, Smoother Stride', label: 'Article 45: Visual Stride Guide', category: 'Protocols', icon: Activity, badge: '🏃 Stride Pictures' },
 ];
 
 export default function Sidebar({
