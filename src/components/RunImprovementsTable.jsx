@@ -17,6 +17,31 @@ export const calcMitoAdaptationProxy = (paceVal, avgHr, hrDriftPercent, zone2Per
   return Math.round((0.40 * s_drift) + (0.35 * s_adh) + (0.25 * s_eff));
 };
 
+// Calculate average stride length (cm) and cadence (SPM) from recorded run telemetry
+const calcStrideMetrics = (run) => {
+  if (!run || !run.distanceKm) return { strideCm: null, spm: null };
+  const note = run.note || '';
+  const stepsMatch = note.match(/([\d,]+)\s*steps/i);
+  const spmMatch = note.match(/([\d.]+)\s*SPM/i);
+  const spm = spmMatch ? parseFloat(spmMatch[1]) : null;
+
+  if (run.strideLengthCm != null) {
+    return { strideCm: run.strideLengthCm, spm };
+  }
+  if (stepsMatch) {
+    const steps = parseInt(stepsMatch[1].replace(/,/g, ''), 10);
+    if (steps > 0) {
+      const strideCm = (run.distanceKm * 100000) / steps;
+      return { strideCm: Math.round(strideCm * 10) / 10, spm };
+    }
+  }
+  if (spm && spm > 0 && run.paceVal > 0) {
+    const strideCm = 100000 / (run.paceVal * spm);
+    return { strideCm: Math.round(strideCm * 10) / 10, spm };
+  }
+  return { strideCm: null, spm };
+};
+
 const INITIAL_RUNS_DATA = [
   {
     id: 'run-dec-26-2026',
@@ -1216,6 +1241,12 @@ export default function RunImprovementsTable({ prevPage, nextPage, setPage } = {
                     <span className="select-none"><MetabolicTierBadge tier="measured" size="xs" /></span>
                   </span>
                 </th>
+                <th className="py-3.5 px-4 bg-amber-50/60 whitespace-nowrap">
+                  <span className="flex items-center gap-1 text-amber-900">
+                    <span>Stride Size</span>
+                    <span className="select-none"><MetabolicTierBadge tier="calculated" size="xs" /></span>
+                  </span>
+                </th>
                 <th className="py-3.5 px-4 whitespace-nowrap">
                   <span className="flex items-center gap-1">
                     <span>Avg HR</span>
@@ -1260,6 +1291,7 @@ export default function RunImprovementsTable({ prevPage, nextPage, setPage } = {
                 const isFirst = idx === 0;
                 const runMetersPerBeat = calcMetersPerBeat(run.paceVal, run.avgHr);
                 const currentCost = calcCardiacCost(run.paceVal, run.avgHr);
+                const { strideCm, spm } = calcStrideMetrics(run);
 
                 return (
                   <tr 
@@ -1285,6 +1317,23 @@ export default function RunImprovementsTable({ prevPage, nextPage, setPage } = {
                     {/* Pace */}
                     <td className="py-3.5 px-4 font-bold text-stone-900 font-mono whitespace-nowrap">
                       {run.paceStr}
+                    </td>
+
+                    {/* Stride Size (cm) */}
+                    <td className="py-3.5 px-4 bg-amber-50/40 font-mono whitespace-nowrap">
+                      {strideCm != null ? (
+                        <div>
+                          <span className="font-black text-amber-950 text-sm">{strideCm.toFixed(1)}</span>{' '}
+                          <span className="text-[10px] text-amber-700 font-sans font-semibold">cm</span>
+                          {spm != null && (
+                            <div className="text-[10px] text-stone-500 font-sans font-medium">
+                              {spm} steps/min
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-stone-400 font-sans">—</span>
+                      )}
                     </td>
 
                     {/* Avg Heart Rate */}
