@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
-  Activity, Clock, Check, RotateCcw, ZoomIn, X, Watch, Sparkles, ShieldCheck, Calendar
+  Activity, Clock, Check, RotateCcw, ZoomIn, X, Watch, Sparkles, ShieldCheck, Calendar, ExternalLink, PlayCircle
 } from 'lucide-react';
 
 const STRIDE_STEPS = [
@@ -92,6 +92,7 @@ export default function StrideLengthGuide() {
     }
   });
   const [lightboxImg, setLightboxImg] = useState(null);
+  const tweetContainerRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -100,6 +101,33 @@ export default function StrideLengthGuide() {
       // ignore storage errors
     }
   }, [checked]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.twttr && window.twttr.widgets) {
+      window.twttr.widgets.load(tweetContainerRef.current);
+      return;
+    }
+    const existingScript = document.querySelector('script[src*="platform.twitter.com/widgets.js"], script[src*="platform.x.com/widgets.js"]');
+    if (existingScript) {
+      existingScript.addEventListener('load', () => {
+        if (window.twttr && window.twttr.widgets) {
+          window.twttr.widgets.load(tweetContainerRef.current);
+        }
+      });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.async = true;
+    script.charset = 'utf-8';
+    script.onload = () => {
+      if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(tweetContainerRef.current);
+      }
+    };
+    document.body.appendChild(script);
+  }, []);
 
   const toggleItem = (id) => {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -186,14 +214,17 @@ export default function StrideLengthGuide() {
         <div className="p-5 sm:p-6 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider border border-emerald-200">
-              Slow-Motion Breakdown
+              Slow-Motion Breakdown • Left (L) &amp; Right (R) Labeled
             </span>
             <h3 className="text-xl font-black text-stone-900">
               How a Smooth Push-Back Stride Works (4 Frames)
             </h3>
+            <p className="text-xs text-stone-600">
+              <strong className="text-emerald-700">Green (R) = Right Foot (near leg)</strong> • <strong className="text-blue-700">Blue (L) = Left Foot (far leg)</strong>. Both feet repeat the exact same 4 steps on every stride.
+            </p>
           </div>
           <button
-            onClick={() => setLightboxImg({ src: './stride-pushback-sequence.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence' })}
+            onClick={() => setLightboxImg({ src: './stride-pushback-sequence-labeled.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence (Left & Right Labeled)' })}
             className="px-3 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition"
           >
             <ZoomIn className="w-3.5 h-3.5" /> Zoom Full View
@@ -202,29 +233,37 @@ export default function StrideLengthGuide() {
 
         <div className="bg-white p-3 sm:p-5 flex items-center justify-center border-b border-stone-200">
           <img
-            src="./stride-pushback-sequence.jpg"
-            alt="4-Frame Slow-Motion Running Stride and Push-Back Sequence"
-            onClick={() => setLightboxImg({ src: './stride-pushback-sequence.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence' })}
+            src="./stride-pushback-sequence-labeled.jpg"
+            alt="4-Frame Slow-Motion Running Stride and Push-Back Sequence with Left (L) and Right (R) Foot Labels"
+            onClick={() => setLightboxImg({ src: './stride-pushback-sequence-labeled.jpg', title: '4-Frame Slow-Motion Running Stride & Push-Back Sequence (Left & Right Labeled)' })}
             className="w-full h-auto rounded-2xl object-contain cursor-zoom-in"
           />
         </div>
 
         <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-            <div className="font-black text-emerald-900">1. Land Under Hips</div>
-            <p className="text-stone-600 leading-relaxed">Foot lands lightly right on the vertical hip line with a soft knee—no heel braking out in front.</p>
+            <div className="font-black text-emerald-900">1. Land Under Hips (Right Foot R)</div>
+            <p className="text-stone-600 leading-relaxed">
+              Your <strong className="text-emerald-800">Right Foot (R, Green)</strong> lands lightly right on the vertical hip line with a soft, balanced knee—no heel braking out in front. Your <strong className="text-blue-700">Left Foot (L, Blue)</strong> trails behind.
+            </p>
           </div>
           <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
-            <div className="font-black text-emerald-900">2. Push Back</div>
-            <p className="text-stone-700 leading-relaxed">Sweep the ground backward behind your hips using your glutes, hamstrings, and calf like a kick scooter.</p>
+            <div className="font-black text-emerald-900">2. Push Back (Left Foot L)</div>
+            <p className="text-stone-700 leading-relaxed">
+              Your <strong className="text-blue-700">Left Foot (L, Blue)</strong> sweeps the ground backward behind your hips using your glutes, hamstrings, and calf like a kick scooter while your <strong className="text-emerald-800">Right Foot (R, Green)</strong> moves forward.
+            </p>
           </div>
           <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-            <div className="font-black text-emerald-900">3. Open Behind</div>
-            <p className="text-stone-600 leading-relaxed">Let the pushing leg extend smoothly behind you while your opposite elbow swings back past your ribs.</p>
+            <div className="font-black text-emerald-900">3. Open Behind (Left Leg L)</div>
+            <p className="text-stone-600 leading-relaxed">
+              Your <strong className="text-blue-700">Left Leg (L, Blue)</strong> extends smoothly behind you at toe-off while your opposite elbow swings back past your ribs and your <strong className="text-emerald-800">Right Foot (R, Green)</strong> lands ahead.
+            </p>
           </div>
           <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
-            <div className="font-black text-emerald-900">4. Relaxed Swing</div>
-            <p className="text-stone-600 leading-relaxed">Back heel folds up naturally as your knee glides forward effortlessly to land right back under your hips.</p>
+            <div className="font-black text-emerald-900">4. Relaxed Swing (Left L • Right R)</div>
+            <p className="text-stone-600 leading-relaxed">
+              Your <strong className="text-blue-700">Left Heel (L, Blue)</strong> folds up naturally behind to swing forward effortlessly while your <strong className="text-emerald-800">Right Foot (R, Green)</strong> supports you cleanly on the ground.
+            </p>
           </div>
         </div>
 
@@ -239,6 +278,75 @@ export default function StrideLengthGuide() {
         </div>
       </section>
 
+      {/* LIVE VIDEO FORM REFERENCE: KNEE BEND & HIP HEIGHT */}
+      <section className="rounded-3xl bg-white border border-stone-200 shadow-sm overflow-hidden">
+        <div className="p-5 sm:p-6 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider border border-emerald-200 inline-flex items-center gap-1.5">
+              <PlayCircle className="w-3.5 h-3.5 text-emerald-700" />
+              9-Second Video Cue • @GymFiesta
+            </span>
+            <h3 className="text-xl font-black text-stone-900">
+              Find the Sweet Spot: Tall Hips &amp; Balanced Knee Bend
+            </h3>
+          </div>
+          <a
+            href="https://x.com/GymFiesta/status/2137421145204756543"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-stone-900 hover:bg-black text-white text-xs font-bold shadow-xs transition"
+          >
+            <span>Watch on X</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Embedded X Video */}
+          <div
+            ref={tweetContainerRef}
+            className="lg:col-span-6 flex justify-center bg-stone-50 rounded-2xl border border-stone-200 p-3 sm:p-4 min-h-[260px]"
+          >
+            <blockquote className="twitter-tweet" data-media-max-width="560">
+              <p lang="en" dir="ltr">
+                🏃‍♂️ To improve your running form, find the balance between landing with your knee too straight and running with your knee overly bent.
+              </p>
+              &mdash; Gym Fiesta (@GymFiesta){' '}
+              <a href="https://twitter.com/GymFiesta/status/2137421145204756543?ref_src=twsrc%5Etfw">
+                December 28, 2026
+              </a>
+            </blockquote>
+          </div>
+
+          {/* Coaching Breakdown */}
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-sm text-stone-700 leading-relaxed">
+              Landing with a straight, locked knee out in front acts like a brake—but sinking into an overly bent knee is just as costly. Watch the side-by-side red vs. green hip height lines in this clip:
+            </p>
+
+            <div className="space-y-3 text-xs sm:text-sm">
+              <div className="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 space-y-1">
+                <div className="font-black text-rose-900">❌ 0:00–0:04 • Overly Bent Knee (&ldquo;Sitting&rdquo; Stance)</div>
+                <p className="text-stone-700 leading-relaxed">
+                  Collapsing too low into the stance knee drops your hip height, increases ground contact time, and steals natural spring from your stride.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                <div className="font-black text-emerald-900">✅ 0:05–0:09 • Tall Hips &amp; Balanced Knee Bend</div>
+                <p className="text-stone-700 leading-relaxed">
+                  Keeping a firm, athletic micro-bend (neither locked straight nor collapsed) keeps your hips noticeably higher, your landing lighter under you, and your push-off smoother.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-stone-900 text-stone-100 text-xs sm:text-sm leading-relaxed">
+              <span className="font-extrabold text-emerald-400">On-the-Run Cue:</span> As you land under your hips in Step 2, feel your hips stay <strong>tall and springy</strong>—don&rsquo;t sink down into the pavement.
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ILLUSTRATED STEPS */}
       <div className="space-y-6">
         {STRIDE_STEPS.map((step) => {
@@ -246,11 +354,10 @@ export default function StrideLengthGuide() {
           return (
             <section
               key={step.id}
-              className={`rounded-3xl border overflow-hidden shadow-sm transition ${
-                isDone
+              className={`rounded-3xl border overflow-hidden shadow-sm transition ${isDone
                   ? 'bg-emerald-50/60 border-emerald-300'
                   : 'bg-white border-stone-200'
-              }`}
+                }`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Picture */}
@@ -302,11 +409,10 @@ export default function StrideLengthGuide() {
 
                   <button
                     onClick={() => toggleItem(step.id)}
-                    className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2 transition border ${
-                      isDone
+                    className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2 transition border ${isDone
                         ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
                         : 'bg-stone-100 hover:bg-emerald-50 text-stone-800 border-stone-200'
-                    }`}
+                      }`}
                   >
                     <Check className="w-4 h-4" />
                     {isDone ? 'Completed' : 'Mark Step Done'}
